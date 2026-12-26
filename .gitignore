@@ -1,0 +1,15 @@
+# Build output
+build/
+*.obj
+*.pdb
+
+# Runtime
+.s44c/
+*.log
+s44packc.log
+
+# Python / misc
+__pycache__/
+.pytest_cache/
+.DS_Store
+Thumbs.db

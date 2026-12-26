@@ -1,0 +1,130 @@
+S44 仓库压缩器 v1.0.0 使用说明
+================================================================
+
+一、这是什么
+  把 Squad 44 客户端 Paks 目录里的 pakchunk*.pak 用 Zlib 重新压缩，
+  减少磁盘占用。只压缩游戏资源包，不安装汉化、不改游戏配置。
+  压缩后的包仍由游戏正常读取；随时可以一键还原。
+
+二、系统要求
+  · Windows 10 1903+ / Windows 11，64 位
+  · .NET Framework 4.8（Win10 1903+ 与 Win11 已自带）
+  · 游戏已安装，且至少运行过一次
+  · 压缩时请关闭游戏
+
+三、快速开始
+  1. 双击 S44_PakCompressor_v1.0.0.exe
+  2. 程序会自动找 Steam 库里的 Squad 44；找不到就点「选择目录」，
+     选游戏根目录 / PostScriptum / Content / Paks 任一层均可
+  3. 勾选「备份原 pak（建议开启）」
+  4. 点「开始压缩」，确认空间预估后开始
+  5. 进度条与日志会显示每个包的结果；可随时点「取消」，
+     已完成的包保留，下次继续
+  6. 压缩完成后建议启动一次游戏确认正常
+
+四、语言
+  首次启动跟随系统语言；右上角下拉框可手动切换，选择会记住。
+  支持：简体中文、繁體中文、English、Deutsch、Français、Español、
+        Italiano、Português (Brasil)、Русский、Polski、日本語、한국어
+  日志与弹窗会一起切换。
+
+五、备份与还原
+  · 勾选备份时，原包移动到 Paks\_original_uncompressed
+  · 点「还原压缩」可把备份原样放回，并清理备份目录
+  · 不勾选备份也能压缩，但异常时只能靠 Steam 验证文件完整性恢复
+
+六、磁盘空间
+  · 压缩期间需要额外空间：约「最大单包 ×1.45」+ 备份大小
+  · 工作区在 <游戏所在盘>\.s44c，解包缓存可能很大（数十 GB），
+    压缩成功会自动删除；中断时保留，下次续跑
+  · 空间不足时程序会提前警告
+
+七、长路径
+  pak 内路径超过 260 字符时需要 Windows 长路径支持，否则该包被跳过。
+  开启方法（管理员命令提示符）：
+    reg add "HKLM\SYSTEM\CurrentControlSet\Control\FileSystem" /v LongPathsEnabled /t REG_DWORD /d 1 /f
+  然后重启。
+
+八、命令行（可选）
+  S44_PakCompressor_v1.0.0.exe /mode=compress [/dir=<目录>] [/jobs=2] [/backup=0|1]
+  S44_PakCompressor_v1.0.0.exe /mode=compressrestore [/dir=<目录>]
+  S44_PakCompressor_v1.0.0.exe /mode=selftest
+  退出码：0 成功 / 1 有失败 / 2 参数 / 3 找不到目录 / 4 游戏运行中 / 5 工具链异常
+
+九、常见问题
+  · 杀毒软件报毒：未签名 exe 会解出 UnrealPak 并改写 pak，属启发式误报。
+    可加白名单；不放心可用 Steam 校验恢复。
+  · 提示游戏运行中：先完全退出游戏（含后台进程）。
+  · 某些包被跳过：可能已压缩、加密、是基础包/汉化包，或路径过长。
+  · 写入失败：Steam 库在 Program Files 时，右键「以管理员身份运行」。
+  · 想重新压：先「还原压缩」，再重新开始。
+
+十、卸载与清理
+  · 本程序不写注册表、不装服务，删除 exe 即卸载
+  · 可安全删除：<游戏盘>\.s44c（工作区）、exe 同目录 s44packc.log
+  · 不要删除：Paks\_original_uncompressed（还原用）
+
+十一、校验
+  文件：S44_PakCompressor_v1.0.0.exe
+  SHA256：3E52D6CA7D3150FAE7AA22162621F2C32D73C3976006EECF505E645D1EF63EB7
+
+十二、风险声明
+  · 压缩会改写游戏 pak，请务必先备份，风险自负
+  · 内置 UnrealPak 来自 Unreal Engine 4 工具链，仅用于压缩/校验
+  · 本程序未做代码签名，SmartScreen 首次可能拦截
+
+================================================================
+English (condensed)
+================================================================
+S44 Pak Compressor v1.0.0 recompresses Squad 44 pakchunk files with Zlib
+to save disk space. It does not install localization or change game config.
+Requirements: Windows 10 1903+ / 11 x64, .NET Framework 4.8, game closed.
+Usage: run the exe, confirm the auto-detected game folder (or choose it),
+enable "Back up original paks", press Start. Cancel any time; finished paks
+are kept and the next run resumes. "Restore" puts the original paks back.
+Languages: zh-Hans, zh-Hant, en, de, fr, es, it, pt-BR, ru, pl, ja, ko
+(follows Windows on first run, switchable and remembered).
+Work folder: <game drive>\.s44c (safe to delete). Backups:
+Paks\_original_uncompressed (do not delete before restoring).
+CLI: /mode=compress | compressrestore | selftest, /dir=, /jobs=, /backup=
+No registry writes; delete the exe to uninstall. Unsigned build: SmartScreen
+may warn. Compression modifies game paks - back up first, use at your own risk.
+
+================================================================
+其他语言摘要 / Other languages (short)
+================================================================
+Deutsch: Komprimiert Squad-44-pakchunks per Zlib, um Speicher zu sparen.
+Spielordner bestätigen, Backup aktivieren, Start. Später „Wiederherstellen".
+Sprache folgt Windows und ist umschaltbar. Arbeitsordner <Laufwerk>:\.s44c.
+
+Français : Recompresse les pakchunks de Squad 44 (Zlib) pour gagner de la place.
+Confirmez le dossier du jeu, activez la sauvegarde, lancez. « Restaurer » remet
+les originaux. Langue suit Windows, commutable et mémorisée.
+
+Español: Recomprime los pakchunks de Squad 44 con Zlib para ahorrar espacio.
+Confirma la carpeta del juego, activa la copia y pulsa Iniciar. « Restaurar »
+devuelve los originales. El idioma sigue a Windows y se puede cambiar.
+
+Italiano: Ricomprime i pakchunk di Squad 44 con Zlib per risparmiare spazio.
+Conferma la cartella del gioco, attiva il backup e avvia. « Ripristina »
+rimette gli originali. La lingua segue Windows ed è modificabile.
+
+Português (Brasil): Recomprime os pakchunks do Squad 44 com Zlib para economizar
+espaço. Confirme a pasta do jogo, ative o backup e inicie. « Restaurar » devolve
+os originais. O idioma segue o Windows e pode ser alterado.
+
+Русский: Пересжимает pakchunk-файлы Squad 44 (Zlib), чтобы сэкономить место.
+Подтвердите папку игры, включите резервную копию и нажмите «Начать».
+«Восстановить» вернёт оригиналы. Язык следует за Windows и переключается.
+
+Polski: Rekompresuje pakchunki Squad 44 (Zlib), aby zaoszczędzić miejsce.
+Potwierdź folder gry, włącz kopię zapasową i uruchom. „Przywróć" przywraca
+oryginały. Język zależy od Windows i można go zmienić.
+
+日本語: Squad 44 の pakchunk を Zlib で再圧縮して容量を節約します。ゲーム
+フォルダを確認し、バックアップを有効にして開始してください。「復元」で
+元に戻せます。言語は Windows に従い、手動切り替えも可能です。
+
+한국어: Squad 44의 pakchunk를 Zlib으로 다시 압축해 공간을 절약합니다.
+게임 폴더를 확인하고 백업을 켠 뒤 시작하세요. "복원"으로 원본을 되돌립니다.
+언어는 Windows를 따르며 수동 전환도 가능합니다.
