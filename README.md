@@ -4,6 +4,8 @@
 
 Squad 44 客户端 PAK 压缩工具：把 `Paks\pakchunk*.pak` 用 Zlib 重新压缩，释放磁盘空间；支持随时还原，不改游戏配置、不装汉化。
 
+> **全量压缩可释放约 46 GB 空间；压缩后的 PAK 仍由游戏正常读取，对游戏运行几乎没有影响。**
+
 ![S44 Pak Compressor 中文界面](docs/screenshot-zh-Hans.png)
 
 ## 功能

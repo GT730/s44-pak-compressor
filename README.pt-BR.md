@@ -4,6 +4,8 @@
 
 Compressor de PAK do cliente Squad 44: recomprime `Paks\pakchunk*.pak` com Zlib para liberar espaço, com restauração em um clique. Não altera a configuração do jogo nem instala localização.
 
+> **Uma execução completa libera cerca de 46 GB. Os PAK comprimidos continuam sendo lidos normalmente pelo jogo, praticamente sem impacto no jogo.**
+
 ![S44 Pak Compressor](docs/screenshot-pt-BR.png)
 
 ## Recursos

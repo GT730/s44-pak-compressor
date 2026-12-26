@@ -12,6 +12,9 @@ and does not modify the game executable.
 Compressed paks are still read normally by the game. A one-click
 restore puts the original paks back.
 
+A full compression run frees about 46 GB of disk space. The compressed
+paks are still read normally by the game, with virtually no impact on gameplay.
+
 2. Requirements
 ----------------------------------------------------------------
 - Windows 10 1903 or newer / Windows 11, 64-bit

@@ -4,6 +4,8 @@
 
 Kompresor PAK dla klienta Squad 44: ponownie kompresuje `Paks\pakchunk*.pak` przez Zlib, aby zwolnić miejsce, z przywracaniem jednym kliknięciem. Nie zmienia konfiguracji gry ani nie instaluje tłumaczenia.
 
+> **Pełny przebieg zwalnia około 46 GB. Skompresowane PAK są nadal normalnie czytane przez grę i praktycznie nie wpływają na rozgrywkę.**
+
 ![S44 Pak Compressor](docs/screenshot-pl.png)
 
 ## Funkcje

@@ -4,6 +4,8 @@
 
 PAK-Kompressor für den Squad-44-Client: komprimiert `Paks\pakchunk*.pak` mit Zlib neu, um Speicherplatz zu sparen – mit Ein-Klick-Wiederherstellung. Ändert keine Spielkonfiguration und installiert keine Lokalisierung.
 
+> **Ein vollständiger Lauf spart etwa 46 GB. Die komprimierten PAKs werden weiterhin normal vom Spiel gelesen – praktisch keine Auswirkungen auf das Spiel.**
+
 ![S44 Pak Compressor](docs/screenshot-de.png)
 
 ## Funktionen

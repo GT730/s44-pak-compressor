@@ -4,6 +4,8 @@
 
 Squad 44 用戶端 PAK 壓縮工具：用 Zlib 重新壓縮 `Paks\pakchunk*.pak` 以節省磁碟空間，可隨時還原；不修改遊戲設定、不安裝中文化。
 
+> **完整壓縮可釋放約 46 GB 空間；壓縮後的 PAK 仍由遊戲正常讀取，對遊戲執行幾乎沒有影響。**
+
 ![S44 Pak Compressor](docs/screenshot-zh-Hant.png)
 
 ## 功能
