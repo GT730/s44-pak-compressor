@@ -1,5 +1,7 @@
 # S44 Pak Compressor
 
+
+下载：[Release v1.0.0](https://github.com/GT730/s44-pak-compressor/releases/tag/v1.0.0)
 Squad 44 客户端 PAK 压缩工具：把 `Paks\pakchunk*.pak` 用 Zlib 重新压缩，释放磁盘空间；支持随时还原，不改游戏配置、不装汉化。
 
 ![S44 Pak Compressor 中文界面](docs/screenshot-zh-Hans.png)
